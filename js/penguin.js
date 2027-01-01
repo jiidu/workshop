@@ -2,7 +2,8 @@
    sways when its window is dragged (shake hard and it falls off), and every so often
    waddles off along the window tops, hopping between them where there is a sensible route,
    and comes home again. On arrival it waves hello and sets off right away;
-   out and about it dances, looks around, naps, hops, slides on its belly and waves at the pointer. Pick it up and drop it anywhere: it stays where it lands. */
+   out and about it dances, looks around, naps, hops, slides on its belly and waves at the pointer. Pick it up and drop it anywhere: it stays where it lands.
+   It also has toys: a click on one sends the penguin to play with it, and so does dropping one beside the other. */
 (() => {
   const cv = document.getElementById('penguin'),
     x = cv.getContext('2d');
@@ -144,20 +145,25 @@
   }
   function waves() {
     later(9000 + Math.random() * 9000, () => {
-      if (mode === 'walk' || air) return waves();
+      if (mode === 'walk' || mode === 'play' || air) return waves();
       waveOnce(waves);
     });
   }
 
   /* ---- movement ---- */
   const small = matchMedia('(max-width: 899px), (max-height: 680px)');
-  const desk = document.querySelector('.desk');
+  const surfaces = createSurfaces();
+  const { windows: wins, rectOf, arcClear, isGone } = surfaces;
+  // the ball is the smallest one and rolls around, so it comes last, in front of the others
+  const toys = [createFishingRod(surfaces), createSkateboard(surfaces), createFootball(surfaces)];
   const PW = 48,
     PH = 60,
-    G = 0.45;
+    G = surfaces.GRAVITY;
+  const TOY_NEAR = 50; // a toy dropped this near the penguin, or the other way round, is taken into use
   const rnd = (a, b) => a + Math.random() * (b - a);
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-  // mode: home (sits on README), walk (on a surface), fall (free flight), hop (aimed jump), held (picked up)
+  // mode: home (sits on README), walk (on a surface), fall (free flight), hop (aimed jump), held (picked up),
+  // play (with a toy, which then tells the pose)
   let mode = 'home',
     surf = null,
     lx = 0,
@@ -186,7 +192,10 @@
     slideV = 0,
     hops = 0,
     act = null,
-    greetAt = 0; // lying on its belly, and a moment to get steady after
+    greetAt = 0,
+    wanted = null, // the toy it is going to
+    toy = null; // the toy it plays with
+  // lying on its belly, and a moment to get steady after
   function flop() {
     flopT = rnd(50, 110);
     flopDir = dir;
@@ -196,12 +205,6 @@
     draw();
   }
 
-  const wins = () => [...document.querySelectorAll('#wins .win')].filter(w => !w.hidden);
-  const rectOf = el => {
-    if (el !== 'floor') return el.getBoundingClientRect();
-    const t = desk.getBoundingClientRect().bottom; // above the taskbar or the dock, if there is one
-    return { left: 0, right: innerWidth, top: t, bottom: innerHeight, width: innerWidth };
-  };
   function measureHome() {
     const c = cv.getBoundingClientRect(),
       r = home.getBoundingClientRect();
@@ -240,6 +243,7 @@
       wave = 0;
     }
     slideV = 0;
+    stopPlay(vx0, vy0);
     detach();
     mode = 'fall';
     surf = null;
@@ -264,6 +268,9 @@
     goal = null;
     draw();
     if (Math.random() < (impact > 16 ? 0.12 : impact > 4 ? 0.03 : 0)) flop();
+    const beside = toys.find(t => t.state === 'rest' && t.surface === el && Math.abs(t.lx - lx) < TOY_NEAR);
+    if (stay && beside && !wanted) want(beside);
+    if (wanted) target = null;
     if (target) {
       if (target === el && el === home && !stay && performance.now() > roamUntil)
         goal = homeDx; // walk to the usual spot, then sit
@@ -275,28 +282,18 @@
 
   /* Route finding. A hop goes from the edge of one surface to the nearest point of another;
      it is only allowed when it is not too far or too high and its arc does not pass through a window. */
-  function arcClear(x0, y0, x1, y1, T, ux, uy) {
-    const rs = wins().map(w => w.getBoundingClientRect());
-    for (let i = 1; i < 12; i++) {
-      const t = (T * i) / 12,
-        X = x0 + ux * t,
-        Y = y0 + uy * t + 0.5 * G * t * t;
-      if (Y < 8) return false;
-      // the feet must stay out of the windows (the penguin is drawn in front, so its body may overlap)
-      if (rs.some(r => X > r.left + 4 && X < r.right - 4 && Y > r.top + 4 && Y < r.bottom - 4)) return false;
-    }
-    return true;
-  }
   function hopFrom(a, b) {
     const A = rectOf(a),
       B = rectOf(b);
     if (b !== 'floor' && (B.width < 80 || B.top < 24)) return null;
     const rise = A.top - B.top;
-    if (rise > 470) return null;
+    if (rise > 470 && a !== 'floor') return null;
     const opts = [];
     if (a === 'floor') {
       // take off beside the window and land just inside its top corner
       opts.push([B.left - 36, B.left + 22], [B.right + 36, B.right - 22]);
+      // a high window needs a steeper landing
+      opts.push([B.left - 85, B.left + 14], [B.right + 85, B.right - 14]);
     } else if (b === 'floor') {
       opts.push([A.left + 10, A.left - 40], [A.right - 10, A.right + 40]);
     } else {
@@ -308,10 +305,11 @@
       const d = Math.hypot(ldx - tx, rise);
       if (Math.abs(ldx - tx) > 300 || d < 12) return;
       // a normal arc first, then low quick skips (to slip between rows of windows) and a high slow one
-      for (const T of [clamp(d / 7, 26, 60), 18, 13, 70]) {
+      const highest = surfaces.aim(tx, A.top, ldx, B.top, 50).time;
+      for (const T of [clamp(d / 7, 26, 60), 18, 13, 70, highest]) {
         const ux = (ldx - tx) / T,
           uy = (B.top - A.top) / T - 0.5 * G * T;
-        if (!arcClear(tx, A.top, ldx, B.top, T, ux, uy)) continue;
+        if (!arcClear(tx, A.top, T, ux, uy)) continue;
         const cost = Math.abs(tx - (A.left + lx));
         if (!best || cost < best.cost) best = { el: b, tx, ldx, T, cost };
         break;
@@ -319,7 +317,7 @@
     });
     return best;
   }
-  // breadth first over the window tops and the taskbar; returns the first hop of the shortest route
+  // breadth first over the window tops and the floor; returns the first hop of the shortest route
   function route(from, to) {
     const all = [...wins(), 'floor'];
     const prev = new Map([[from, null]]),
@@ -372,7 +370,12 @@
     dir = vx >= 0 ? 1 : -1;
   }
   function roamSomewhere() {
-    // mostly hop straight onto a neighbouring window; now and then a longer trip, rarely the taskbar
+    // mostly hop straight onto a neighbouring window; now and then a longer trip, rarely the floor
+    const handy = toys.filter(t => t.state === 'rest' && (t.surface === surf || route(surf, t.surface)));
+    if (handy.length && Math.random() < 0.2) {
+      want(handy[Math.floor(Math.random() * handy.length)]);
+      return true;
+    }
     const others = wins().filter(w => w !== surf);
     const near = others.filter(w => hopFrom(surf, w));
     if (near.length && Math.random() < 0.75) return planTo(near[Math.floor(Math.random() * near.length)]);
@@ -402,6 +405,109 @@
     roamSomewhere();
   }
 
+  /* ---- toys ---- */
+  function want(t) {
+    if (small.matches || mode === 'held') return;
+    if (toy === t) return t.play.poke();
+    if (mode === 'play') {
+      const old = toy;
+      toy = null;
+      old.play.stop(0, -3);
+      mode = 'walk';
+      last = lastV = null;
+      look(false, 0);
+    }
+    if (mode === 'home') startRoam();
+    if (act) {
+      act = null;
+      blink = false;
+      wave = 0;
+    }
+    wanted = t;
+    if (t.play.begin) t.play.begin();
+    stay = false;
+    target = goal = null;
+    pause = hops = 0;
+    draw();
+  }
+  function stopPlay(vx0, vy0) {
+    if (!toy) return;
+    const old = toy;
+    toy = null;
+    old.play.stop(vx0, vy0);
+  }
+  /* Sets the next goal on the way to the toy. One that cannot be reached comes to the penguin. */
+  function headForToy() {
+    if (wanted.state !== 'rest') {
+      goal = target = null;
+      pause = 6;
+      return;
+    }
+    if (wanted.surface === surf) {
+      target = null;
+      goal = clamp(wanted.approach(lx).lx, 10, Math.max(10, rectOf(surf).width - 10));
+    } else if (goal === null || target !== wanted.surface) {
+      goal = null;
+      if (planTo(wanted.surface)) return;
+      target = null;
+      const { width } = rectOf(surf);
+      wanted.flyTo(surf, clamp(lx + (lx < width / 2 ? 45 : -45), 10, width - 10));
+    }
+  }
+  function startPlay() {
+    dir = wanted.approach(lx).dir || dir;
+    toy = wanted;
+    wanted = null;
+    mode = 'play';
+    step = 0;
+    goal = target = null;
+    toy.play.start({ surface: surf, lx, dir });
+  }
+  function look(arms, foot) {
+    if (air === arms && step === foot) return;
+    air = arms;
+    step = foot;
+    draw();
+  }
+  function play(k) {
+    const pose = toy.play.frame(k);
+    if (pose.lost) return fall(0, 0);
+    px = pose.x;
+    py = pose.y;
+    dir = pose.dir;
+    ang = pose.angle;
+    angV = 0;
+    look(pose.arms, pose.step);
+    if (!pose.done) return;
+    const used = toy;
+    toy = null;
+    mode = 'walk';
+    surf = pose.surface;
+    lx = pose.lx;
+    last = lastV = null;
+    pause = 20;
+    look(false, 0);
+    if (used.play.again && used.play.again()) wanted = used;
+    else roamUntil = Math.max(roamUntil, performance.now() + 12000);
+  }
+  toys.forEach(t => {
+    t.onClick = () => want(t);
+    // given to the penguin by the user
+    t.onDrop = () => {
+      const c = cv.getBoundingClientRect();
+      const away = Math.hypot(t.x - (c.left + c.width / 2), t.y - t.height / 2 - (c.top + c.height / 2));
+      if (away < TOY_NEAR) want(t);
+    };
+    t.onRest = () => {
+      // dropped beside the penguin by the user
+      if (!t.thrown || (mode !== 'home' && mode !== 'walk')) return;
+      const c = cv.getBoundingClientRect();
+      const r = rectOf(t.surface);
+      const away = Math.hypot(r.left + t.lx - (c.left + c.width / 2), r.top - c.bottom);
+      if (away < TOY_NEAR) want(t);
+    };
+  });
+
   /* pick the penguin up: drag it around, let go and it drops onto whatever is below */
   cv.addEventListener('pointerdown', e => {
     if (small.matches || e.button !== 0) return;
@@ -429,6 +535,8 @@
     if (!grab.moved && Math.hypot(e.clientX - grab.sx, e.clientY - grab.sy) < 5) return;
     if (!grab.moved) {
       grab.moved = true;
+      wanted = null;
+      stopPlay(0, 0);
       detach();
       mode = 'held';
       surf = null;
@@ -460,6 +568,7 @@
     }
     // a click: start a walk, or hop where it stands
     if (mode === 'home') startRoam();
+    else if (mode === 'play') toy.play.poke();
     else if (mode === 'walk' && (stay || !target)) {
       const r = rectOf(surf);
       px = r.left + lx;
@@ -553,6 +662,13 @@
   });
 
   function render() {
+    if (mode === 'play') {
+      // turns around the middle of the body, for the somersaults
+      cv.style.left = Math.round(px - PW / 2) + 'px';
+      cv.style.top = Math.round(py - PH) + 'px';
+      cv.style.transform = `translateY(${-PH / 2}px) rotate(${ang}rad) translateY(${PH / 2}px) scaleX(${dir})`;
+      return;
+    }
     const lift = (PW / 2) * clamp((Math.abs(ang) - 0.4) / 1.1, 0, 1);
     const tilt = `translateY(${-lift.toFixed(1)}px) rotate(${ang}rad)`;
     if (mode === 'home') {
@@ -582,16 +698,20 @@
     const k = Math.min(3, (now - prev) / 16.7);
     prev = now;
     if (small.matches) {
+      wanted = null;
+      stopPlay(0, 0);
       if (mode !== 'home') attach();
       ang = angV = 0;
       render();
       return requestAnimationFrame(frame);
     }
 
-    if (mode === 'held') {
+    toys.forEach(t => t.frame(k));
+    if (mode === 'play') play(k);
+    else if (mode === 'held') {
       // dangling in the hand
     } else if (mode === 'home') {
-      if (home.hidden) {
+      if (isGone(home)) {
         last = lastV = null;
       } else {
         ride(home, k);
@@ -603,7 +723,7 @@
         } else if (now > nextRoam && !document.querySelector('.win.max')) startRoam();
       }
     } else if (mode === 'walk') {
-      if (surf !== 'floor' && surf.hidden) fall(0, 0);
+      if (isGone(surf)) fall(0, 0);
       else {
         const r = surf === 'floor' ? rectOf('floor') : ride(surf, k);
         const w = r.right - r.left;
@@ -645,8 +765,10 @@
             draw();
           }
         } else {
+          if (wanted) headForToy();
+          const stride = (wanted ? 1.9 : 0.9) * k; // it hurries to a toy
           if (goal !== null) dir = goal > lx ? 1 : -1;
-          lx += dir * 0.9 * k;
+          if (!wanted || goal !== null) lx += dir * stride;
           walkT += k;
           const s = walkT % 16 < 8 ? 1 : 2;
           if (s !== step) {
@@ -655,9 +777,10 @@
           }
           ang += Math.sin((walkT / 16) * Math.PI * 2) * 0.012; // waddle
           if (Math.random() < 0.0002 * k) flop(); // trips over once in a while
-          if (goal !== null && Math.abs(goal - lx) <= 1) {
+          if (goal !== null && Math.abs(goal - lx) <= Math.max(1, stride)) {
             lx = goal;
-            if (target === surf && surf === home && now > roamUntil) {
+            if (wanted && wanted.surface === surf) startPlay();
+            else if (target === surf && surf === home && now > roamUntil) {
               px = r.left + lx;
               attach();
             } else {
@@ -712,7 +835,7 @@
         hop.n += k;
         if (hop.n >= hop.t) {
           const el = hop.el;
-          if (el !== 'floor' && el.hidden) fall(vx, vy);
+          if (isGone(el)) fall(vx, vy);
           else {
             const r = rectOf(el);
             px = clamp(hop.x, r.left + 10, r.right - 10);
@@ -721,23 +844,16 @@
           }
         }
       } else {
-        // falling: land on the first window top (or the taskbar) the feet pass through
-        const hit = wins().find(w => {
-          const r = w.getBoundingClientRect();
-          return vy > 0 && oy <= r.top && py >= r.top && px > r.left + 6 && px < r.right - 6;
-        });
-        const floor = rectOf('floor').top;
+        // falling: land on the first window top (or the floor) the feet pass through
+        const hit = vy > 0 && surfaces.between(px, oy, py);
         if (hit) {
-          py = hit.getBoundingClientRect().top;
+          py = rectOf(hit).top;
           land(hit, vy);
-        } else if (py >= floor) {
-          py = floor;
-          land('floor', vy);
         }
       }
     }
     // spring back upright
-    if (flopT <= 0) {
+    if (flopT <= 0 && mode !== 'play') {
       angV += (-ang * 0.06 - angV * 0.12) * k;
       ang += angV * k;
       ang = clamp(ang, -1.55, 1.55);

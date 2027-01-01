@@ -7,7 +7,7 @@
   const inOpenFolder = w => w.dataset.folders.split(' ').includes(wins.dataset.folder);
   let z = 10;
   const btn = new Map();
-  /* Some desktops show a picture on the taskbar button. Lazy, so the others do not load it. */
+  /* KDE shows a picture on the taskbar button. Lazy, so the others do not load it. */
   function pictureOf(w) {
     const shot = w.querySelector('.shot img');
     const picture = document.createElement('img');
@@ -165,10 +165,17 @@
       closeMenu();
     })
   );
+  const reopen = () => all.filter(w => w.hidden && inOpenFolder(w)).forEach(show);
   document.getElementById('reopen').addEventListener('click', () => {
-    all.filter(w => w.hidden && inOpenFolder(w)).forEach(show);
+    reopen();
     closeMenu();
   });
+  /* The icon of the folder that is already open brings back its closed windows */
+  document.querySelectorAll('[data-open-folder]').forEach(icon =>
+    icon.addEventListener('click', () => {
+      if (icon.dataset.openFolder === wins.dataset.folder) reopen();
+    })
+  );
 
   /* Start menu */
   const start = document.getElementById('start'),

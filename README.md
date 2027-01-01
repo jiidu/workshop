@@ -39,6 +39,8 @@ The desktop looks like COSMIC, and can also look like GNOME, KDE Plasma or the 9
 
 This repository holds the page that lists the projects. It is a static page with no build step: open `index.html` in a browser to see it. Each project is one window in `index.html`, and `data-folders` tells which folders it is in. The styles of the desktops are in `css/desktops.css`, and the wallpapers are drawn in `js/wallpaper-painter.js`. It replaces the earlier `jiidu/games` and `jiidu/software`, and has the history of both.
 
+The mascot is the penguin in `js/penguin.js`. It can skateboard, fish and play football: each toy has its own file, built on `js/toys.js`.
+
 ## Contributing
 
 Ideas, code and media are all welcome! I make my projects in the hope that others will enjoy them and find them useful too, so feel free to join in. See [CONTRIBUTING.md](CONTRIBUTING.md) to get started.

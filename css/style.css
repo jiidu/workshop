@@ -27,8 +27,7 @@
   --folder-line: #7a5210;
   --bar-height: 26px;
   /* the room the panels take at the top and the bottom of the screen */
-  --panel-top: 0px;
-  --panel-bottom: 36px;
+  --panel-top: 36px;
   color-scheme: dark;
 }
 /* The light theme: the beige and white of the desktops of around 2008 */
@@ -70,7 +69,7 @@ body {
   /* the sizes were chosen for a font with small letters; this makes the letters of any font as large */
   font-size-adjust: 0.42;
   display: grid;
-  grid-template-rows: var(--panel-top) minmax(0, 1fr) var(--panel-bottom);
+  grid-template-rows: var(--panel-top) minmax(0, 1fr);
   grid-template-columns: minmax(0, 1fr);
   height: 100dvh;
   overflow: hidden;
@@ -276,7 +275,7 @@ a.icon {
   left: 0 !important;
   top: var(--panel-top) !important;
   width: 100% !important;
-  height: calc(100dvh - var(--panel-top) - var(--panel-bottom));
+  height: calc(100dvh - var(--panel-top));
   z-index: 900 !important;
 }
 .win.max .body {
@@ -468,9 +467,53 @@ h2 {
   z-index: 950;
 }
 
-/* Taskbar */
+/* The toys of the penguin; js/toys.js moves them with transforms */
+.toy,
+.scene {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 949;
+  image-rendering: pixelated;
+  cursor: pointer;
+  touch-action: none;
+}
+.toy {
+  transform-origin: 50% 50%;
+}
+.scene {
+  z-index: 951;
+  pointer-events: none;
+}
+.spark {
+  position: fixed;
+  z-index: 948;
+  width: 3px;
+  height: 3px;
+  background: #f5b62e;
+  pointer-events: none;
+  animation: spark 0.35s linear forwards;
+}
+@keyframes spark {
+  to {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy));
+  }
+}
+/* not over a window that fills the desktop, nor on a phone, where the penguin stays on its window */
+body:has(.win.max) :is(.toy, .scene) {
+  visibility: hidden !important;
+}
+@media (max-width: 899px), (max-height: 680px) {
+  .toy,
+  .scene {
+    display: none;
+  }
+}
+
+/* The taskbar is at the top: the bottom edge is the floor of the penguin, right above the panel of the visitor */
 .task {
-  grid-row: 3;
+  grid-row: 1;
   position: relative;
   z-index: 1000;
   display: flex;
@@ -478,7 +521,7 @@ h2 {
   gap: 4px;
   padding: 3px 4px;
   background: var(--win);
-  border-top: 2px solid var(--win-hi);
+  border-bottom: 2px solid var(--win-lo);
 }
 .task > button,
 .tasks button {
@@ -581,11 +624,11 @@ h2 {
 .menu {
   position: absolute;
   left: 4px;
-  bottom: calc(100% + 2px);
+  top: calc(100% + 2px);
   min-width: 220px;
   margin: 0;
   padding: 4px;
-  max-height: calc(100dvh - var(--panel-top) - var(--panel-bottom) - 16px);
+  max-height: calc(100dvh - var(--panel-top) - 16px);
   overflow-y: auto;
   list-style: none;
   background: var(--win);
@@ -687,7 +730,10 @@ h2 {
   }
   .task {
     position: sticky;
-    bottom: 0;
+    top: 0;
+  }
+  .win {
+    scroll-margin-top: calc(var(--panel-top) + 60px);
   }
   .tasks,
   .tray .v {
