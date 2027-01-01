@@ -11,8 +11,21 @@ function createFootball(surfaces) {
     bounce: 0.62,
     friction: 0.03,
     rolls: true,
-    colors: { w: '#f6f6f2', k: '#23232e', g: '#c3c8cc' },
-    sprite: ['..wwkw..', '.wwkkkw.', 'kwwwkwwk', 'kkwwwwkk', 'kwwwwwwk', 'wwwkkwwg', '.wkkkkg.', '..wkkg..'],
+    colors: { w: '#f6f6f2', k: '#23232e' },
+    // the dark edge keeps the ball visible on a light wallpaper
+    sprite: [
+      '...kkkkk...',
+      '..kwkkkwk..',
+      '.kwwwkwwwk.',
+      'kwwwwwwwwwk',
+      'kkwwkkkwwkk',
+      'kkwkkkkkwkk',
+      'kkwwkkkwwkk',
+      'kwwwwwwwwwk',
+      '.kwkwwwkwk.',
+      '..kkkwkkk..',
+      '...kkkkk...',
+    ],
   });
   let kicksLeft = 0;
   let game = null;
