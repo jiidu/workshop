@@ -33,7 +33,6 @@ function createSkateboard(surfaces) {
 
   const toy = createToy(surfaces, {
     name: 'Skateboard',
-    startsAt: 42,
     bounce: 0.25,
     colors: { d: '#d9502e', n: '#f2a03a', u: '#7c2a17', t: '#8b929b', w: '#f4efe2', g: '#3a3d45' },
     sprite: [

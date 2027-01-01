@@ -864,6 +864,22 @@
   }
   requestAnimationFrame(frame);
 
+  /* Every visit starts from a new place: on top of any window or on the floor */
+  function startSomewhere() {
+    measureHome();
+    detach();
+    mode = 'walk';
+    surf = randomOf([...wins(), 'floor']);
+    const r = rectOf(surf);
+    lx = rnd(PW / 2, r.width - PW / 2);
+    px = r.left + lx;
+    py = r.top;
+    dir = Math.random() < 0.5 ? -1 : 1;
+    pause = Infinity; // until it has waved
+  }
+  scatterToys(toys, surfaces);
+  if (!small.matches) startSomewhere();
+
   // hello: wave first, then set off for a walk
   later(700, () => {
     waves();
@@ -873,10 +889,8 @@
     }
     waveOnce(() =>
       later(400, () => {
-        if (mode === 'home') {
-          if (small.matches) nextRoam = performance.now() + rnd(15000, 30000);
-          else startRoam();
-        }
+        if (small.matches) nextRoam = performance.now() + rnd(15000, 30000);
+        else if (mode === 'home' || pause === Infinity) startRoam();
       })
     );
   });
