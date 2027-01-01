@@ -467,6 +467,50 @@ h2 {
   z-index: 950;
 }
 
+/* The toys of the penguin; js/toys.js moves them with transforms */
+.toy,
+.scene {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 949;
+  image-rendering: pixelated;
+  cursor: pointer;
+  touch-action: none;
+}
+.toy {
+  transform-origin: 50% 50%;
+}
+.scene {
+  z-index: 951;
+  pointer-events: none;
+}
+.spark {
+  position: fixed;
+  z-index: 948;
+  width: 3px;
+  height: 3px;
+  background: #f5b62e;
+  pointer-events: none;
+  animation: spark 0.35s linear forwards;
+}
+@keyframes spark {
+  to {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy));
+  }
+}
+/* not over a window that fills the desktop, nor on a phone, where the penguin stays on its window */
+body:has(.win.max) :is(.toy, .scene) {
+  visibility: hidden !important;
+}
+@media (max-width: 899px), (max-height: 680px) {
+  .toy,
+  .scene {
+    display: none;
+  }
+}
+
 /* The taskbar is at the top: the bottom edge is the floor of the penguin, right above the panel of the visitor */
 .task {
   grid-row: 1;
