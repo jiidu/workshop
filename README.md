@@ -2,13 +2,23 @@
 
 Free open source games and software for the browser, from a developer who values Linux, the open source world and the games of the 90s. Like freeware, but with the source code.
 
-🎮 **[Games](https://jiidu.github.io/workshop/#games)**
-
 💾 **[Software](https://jiidu.github.io/workshop/#software)**
+
+🎮 **[Games](https://jiidu.github.io/workshop/#games)**
 
 ![The page as a Linux desktop, with a window for each project](docs/screenshot.webp)
 
 The desktop looks like COSMIC, and can also look like GNOME, KDE Plasma or the 90s, each with a dark and a light theme. Choose in the start menu.
+
+## Software
+
+| Program                                        | Description                                                                            | Source                                                |
+| ---------------------------------------------- | -------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| [LibreWild](https://librewild.org)             | Nature quiz with real photos and recordings                                            | [jiidu/librewild](https://github.com/jiidu/librewild) |
+| [gitree](https://jiidu.github.io/gitree/)      | Draws the history of a git repository as a growing tree                                | [jiidu/gitree](https://github.com/jiidu/gitree)       |
+| [DartDog](https://jiidu.github.io/dartdog/)    | Darts scoreboard with checkout suggestions, statistics and experimental camera scoring | [jiidu/dartdog](https://github.com/jiidu/dartdog)     |
+| [Lyrebird](https://jiidu.github.io/lyrebird/)  | Procedural music generator and Web Audio engine for games                              | [jiidu/lyrebird](https://github.com/jiidu/lyrebird)   |
+| [Teksti-TV](https://jiidu.github.io/tekstitv/) | News, sports and weather from Finland as a light teletext for feature phones           | [jiidu/tekstitv](https://github.com/jiidu/tekstitv)   |
 
 ## Games
 
@@ -24,16 +34,6 @@ The desktop looks like COSMIC, and can also look like GNOME, KDE Plasma or the 9
 | [ReTux-web](https://jiidu.github.io/retux-web/)                         | The open source penguin platformer by The Diligent Circle, ported to the browser                    | [jiidu/retux-web](https://github.com/jiidu/retux-web)                         |
 | [Jump n Bump Adventure](https://jiidu.github.io/jump-n-bump-adventure/) | A side-scrolling platformer based on the DOS classic Jump 'n Bump. Unofficial fan game, early alpha | [jiidu/jump-n-bump-adventure](https://github.com/jiidu/jump-n-bump-adventure) |
 | [TuxMart](https://jiidu.github.io/TuxMart/)                             | 3D shopping cart racing in a four-storey mall, for one or two players                               | [jiidu/TuxMart](https://github.com/jiidu/TuxMart)                             |
-
-## Software
-
-| Program                                        | Description                                                                            | Source                                                |
-| ---------------------------------------------- | -------------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| [LibreWild](https://librewild.org)             | Nature quiz with real photos and recordings                                            | [jiidu/librewild](https://github.com/jiidu/librewild) |
-| [gitree](https://jiidu.github.io/gitree/)      | Draws the history of a git repository as a growing tree                                | [jiidu/gitree](https://github.com/jiidu/gitree)       |
-| [DartDog](https://jiidu.github.io/dartdog/)    | Darts scoreboard with checkout suggestions, statistics and experimental camera scoring | [jiidu/dartdog](https://github.com/jiidu/dartdog)     |
-| [Lyrebird](https://jiidu.github.io/lyrebird/)  | Procedural music generator and Web Audio engine for games                              | [jiidu/lyrebird](https://github.com/jiidu/lyrebird)   |
-| [Teksti-TV](https://jiidu.github.io/tekstitv/) | News, sports and weather from Finland as a light teletext for feature phones           | [jiidu/tekstitv](https://github.com/jiidu/tekstitv)   |
 
 ## About this repository
 
