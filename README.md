@@ -6,9 +6,9 @@ Free open source games and software by JP Hakoluoto (Jiidu), a game and software
 
 💾 **[Software](https://jiidu.github.io/workshop/#software)**
 
-![The page as a retro Linux desktop, with a window for each project](docs/screenshot.webp)
+![The page as a Linux desktop, with a window for each project](docs/screenshot.webp)
 
-The desktop can look like the 90s or like KDE Plasma, GNOME or COSMIC, each with a dark and a light theme. Choose in the start menu.
+The desktop looks like COSMIC, and can also look like GNOME, KDE Plasma or the 90s, each with a dark and a light theme. Choose in the start menu.
 
 ## Games
 

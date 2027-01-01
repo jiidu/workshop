@@ -85,10 +85,10 @@ const desktopSettings = (() => {
   const desktop = createSetting({
     key: 'desktop',
     options: [
-      { id: 'retro', name: 'Retro' },
-      { id: 'kde', name: 'KDE Plasma' },
-      { id: 'gnome', name: 'GNOME' },
       { id: 'cosmic', name: 'COSMIC' },
+      { id: 'gnome', name: 'GNOME' },
+      { id: 'kde', name: 'KDE Plasma' },
+      { id: 'retro', name: 'Retro' },
     ],
     headingId: 'desktop-menu',
     buttonId: 'next-desktop',
@@ -101,8 +101,8 @@ const desktopSettings = (() => {
   const theme = createSetting({
     key: 'theme',
     options: [
-      { id: 'dark', name: 'Dark' },
       { id: 'light', name: 'Light' },
+      { id: 'dark', name: 'Dark' },
     ],
     headingId: 'theme-menu',
     buttonId: 'next-theme',
