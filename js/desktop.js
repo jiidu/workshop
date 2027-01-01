@@ -1,7 +1,3 @@
-/* Number of projects in each folder, shown in the README window */
-const countIn = folder => document.querySelectorAll(`.win[data-folders~='${folder}']:not(.readme)`).length;
-document.getElementById('count').textContent = `${countIn('games')} games, ${countIn('software')} programs`;
-
 /* Desktop: folders of windows you can focus, drag, minimise, maximise and close, with a taskbar and a menu */
 (() => {
   const wins = document.getElementById('wins'),
