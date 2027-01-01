@@ -1,4 +1,4 @@
-# Workshop
+# Jiidu's Workshop
 
 Free open source games and software by JP Hakoluoto (Jiidu), a game and software developer who values Linux, the open source world and the games of the 90s. Like freeware, but with the source code.
 
