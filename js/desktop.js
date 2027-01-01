@@ -11,10 +11,27 @@ document.getElementById('count').textContent = `${countIn('games')} games, ${cou
   const inOpenFolder = w => w.dataset.folders.split(' ').includes(wins.dataset.folder);
   let z = 10;
   const btn = new Map();
+  /* Some desktops show a picture on the taskbar button. Lazy, so the others do not load it. */
+  function pictureOf(w) {
+    const shot = w.querySelector('.shot img');
+    const picture = document.createElement('img');
+    picture.className = 'picture';
+    picture.alt = '';
+    picture.loading = 'lazy';
+    picture.src = shot ? shot.getAttribute('src') : 'favicon.svg';
+    return picture;
+  }
+  function nameOf(w) {
+    const name = document.createElement('span');
+    name.className = 'name';
+    name.textContent = w.dataset.title;
+    return name;
+  }
   all.forEach(w => {
     const b = document.createElement('button');
     b.type = 'button';
-    b.textContent = w.dataset.title;
+    b.title = w.dataset.title;
+    b.append(pictureOf(w), nameOf(w));
     b.addEventListener('click', () =>
       w.hidden || !w.classList.contains('active') ? show(w) : hide(w, false)
     );
@@ -101,10 +118,12 @@ document.getElementById('count').textContent = `${countIn('games')} games, ${cou
     }
   }
   document.fonts && document.fonts.ready.then(fit);
-  addEventListener('resize', () => {
-    unpin();
-    fit();
-  });
+  ['resize', 'desktopchange'].forEach(change =>
+    addEventListener(change, () => {
+      unpin();
+      fit();
+    })
+  );
   all.forEach(w => {
     w.addEventListener('pointerdown', () => focus(w));
     w.querySelector('.ctl').addEventListener('click', e => {

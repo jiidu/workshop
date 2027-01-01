@@ -129,7 +129,7 @@
 
   /* ---- movement ---- */
   const small = matchMedia('(max-width: 899px), (max-height: 680px)');
-  const task = document.querySelector('.task');
+  const desk = document.querySelector('.desk');
   const PW = 48,
     PH = 60,
     G = 0.45;
@@ -177,7 +177,7 @@
   const wins = () => [...document.querySelectorAll('#wins .win')].filter(w => !w.hidden);
   const rectOf = el => {
     if (el !== 'floor') return el.getBoundingClientRect();
-    const t = task.getBoundingClientRect().top;
+    const t = desk.getBoundingClientRect().bottom; // above the taskbar or the dock, if there is one
     return { left: 0, right: innerWidth, top: t, bottom: innerHeight, width: innerWidth };
   };
   function measureHome() {

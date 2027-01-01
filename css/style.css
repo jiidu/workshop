@@ -21,9 +21,16 @@
   --badge-line: #8a7a34;
   --heading-shadow: #0e2f55;
   --outline: #000;
+  --pixel-adjust: none;
   --font-pixel: 'Press Start 2P', 'Courier New', monospace;
-  --font-term: 'VT323', 'Courier New', monospace;
-  --task: 36px;
+  --font-sans: 'Open Sans', 'Noto Sans', system-ui, sans-serif;
+  --folder: #f0c860;
+  --folder-back: #d99a2b;
+  --folder-line: #7a5210;
+  --bar-height: 26px;
+  /* the room the panels take at the top and the bottom of the screen */
+  --panel-top: 0px;
+  --panel-bottom: 36px;
   color-scheme: dark;
 }
 /* The light theme: the beige and white of the desktops of around 2008 */
@@ -61,11 +68,13 @@ body {
 }
 body {
   color: var(--fg);
-  font-family: var(--font-term);
+  font-family: var(--font-sans);
   font-size: 1.3rem;
   line-height: 1.15;
+  /* the sizes were chosen for a font with small letters; this makes the letters of any font as large */
+  font-size-adjust: 0.42;
   display: grid;
-  grid-template-rows: 1fr var(--task);
+  grid-template-rows: var(--panel-top) minmax(0, 1fr) var(--panel-bottom);
   grid-template-columns: minmax(0, 1fr);
   height: 100dvh;
   overflow: hidden;
@@ -97,6 +106,7 @@ button {
   z-index: 0;
 }
 .desk {
+  grid-row: 2;
   position: relative;
   z-index: 1;
   overflow: hidden;
@@ -168,8 +178,8 @@ a.icon {
   width: 40px;
   height: 26px;
   margin-top: 6px;
-  background: linear-gradient(#f0c860, #d99a2b);
-  border: 1px solid #7a5210;
+  background: linear-gradient(var(--folder), var(--folder-back));
+  border: 1px solid var(--folder-line);
   box-shadow: 2px 2px 0 #000;
 }
 .icon .dir::before {
@@ -179,8 +189,8 @@ a.icon {
   bottom: 100%;
   width: 18px;
   height: 5px;
-  background: #d99a2b;
-  border: 1px solid #7a5210;
+  background: var(--folder-back);
+  border: 1px solid var(--folder-line);
   border-bottom: 0;
 }
 
@@ -232,7 +242,7 @@ a.icon {
   }
   .wins[data-folder='games']:not(.free)
     .win:is([data-place='3'], [data-place='5'], [data-place='9'], [data-place='11']) {
-    margin: 34px 0 0 -28px;
+    margin: calc(var(--bar-height) + 8px) 0 0 -28px;
     z-index: 1;
   }
   .wins[data-folder='games']:not(.free) .win:is([data-place='4'], [data-place='8']) {
@@ -268,9 +278,9 @@ a.icon {
 .win.max {
   position: fixed !important;
   left: 0 !important;
-  top: 0 !important;
+  top: var(--panel-top) !important;
   width: 100% !important;
-  height: calc(100dvh - var(--task));
+  height: calc(100dvh - var(--panel-top) - var(--panel-bottom));
   z-index: 900 !important;
 }
 .win.max .body {
@@ -280,7 +290,7 @@ a.icon {
   display: flex;
   align-items: center;
   gap: 6px;
-  height: 26px;
+  height: var(--bar-height);
   padding: 0 3px 0 8px;
   background: linear-gradient(90deg, var(--bar-from), var(--bar-to));
   color: var(--mute);
@@ -311,7 +321,7 @@ a.icon {
   height: 18px;
   padding: 0;
   background: var(--face);
-  font: 14px/1 var(--font-term);
+  font: 14px/1 var(--font-sans);
   cursor: pointer;
   border: 2px solid;
   border-color: var(--win-hi) var(--win-lo) var(--win-lo) var(--win-hi);
@@ -349,6 +359,7 @@ a.icon {
 }
 h2 {
   font-family: var(--font-pixel);
+  font-size-adjust: var(--pixel-adjust);
   font-weight: 400;
   font-size: calc(0.75 * var(--u));
   line-height: 1.3;
@@ -357,6 +368,7 @@ h2 {
 }
 .badge {
   font-family: var(--font-pixel);
+  font-size-adjust: var(--pixel-adjust);
   font-size: calc(0.5 * var(--u));
   line-height: 1;
   color: var(--gold);
@@ -402,6 +414,7 @@ h2 {
 .readme h1 {
   margin: 2px 0 0;
   font-family: var(--font-pixel);
+  font-size-adjust: var(--pixel-adjust);
   font-weight: 400;
   font-size: calc(1 * var(--u));
   line-height: 1.3;
@@ -476,6 +489,7 @@ h2 {
 
 /* Taskbar */
 .task {
+  grid-row: 3;
   position: relative;
   z-index: 1000;
   display: flex;
@@ -506,6 +520,7 @@ h2 {
 }
 .start {
   font-family: var(--font-pixel);
+  font-size-adjust: var(--pixel-adjust);
   font-size: 0.6rem !important;
   color: var(--accent);
 }
@@ -533,6 +548,15 @@ h2 {
   text-overflow: ellipsis;
   display: block;
   line-height: 24px;
+}
+.tasks .picture {
+  display: none;
+  object-fit: cover;
+  flex: none;
+}
+.tasks .name {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .tray {
   height: 28px;
@@ -580,13 +604,21 @@ h2 {
   min-width: 220px;
   margin: 0;
   padding: 4px;
-  max-height: calc(100dvh - var(--task) - 8px);
+  max-height: calc(100dvh - var(--panel-top) - var(--panel-bottom) - 16px);
   overflow-y: auto;
   list-style: none;
   background: var(--win);
   border: 2px solid;
   border-color: var(--win-hi) var(--win-lo) var(--win-lo) var(--win-hi);
   box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.45);
+  /* projects on the left, settings on the right */
+  columns: 2;
+  column-gap: 8px;
+  width: max-content;
+  max-width: calc(100vw - 16px);
+}
+#desktop-menu {
+  break-before: column;
 }
 .menu[hidden] {
   display: none;
@@ -625,6 +657,7 @@ h2 {
 }
 .menu .head {
   font-family: var(--font-pixel);
+  font-size-adjust: var(--pixel-adjust);
   font-size: 0.55rem;
   color: var(--accent);
   padding: 6px 10px 8px;
