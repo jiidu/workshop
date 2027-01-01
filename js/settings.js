@@ -1,5 +1,5 @@
-/* What the visitor has chosen for the desktop: remembering it, the lists in the start menu, and the
-   light or dark theme. A choice covers every folder.
+/* What the visitor has chosen for the desktop: remembering it, the lists in the start menu, the
+   style of the desktop, and the light or dark theme. A choice covers every folder.
    Loaded before the page is drawn, so a light page does not flash dark first. */
 const desktopSettings = (() => {
   // the name of the earlier games and software pages on this address, so their visitors keep their choices
@@ -82,6 +82,22 @@ const desktopSettings = (() => {
     return { useSaved, connect };
   }
 
+  const desktop = createSetting({
+    key: 'desktop',
+    options: [
+      { id: 'retro', name: 'Retro' },
+      { id: 'kde', name: 'KDE Plasma' },
+      { id: 'gnome', name: 'GNOME' },
+      { id: 'cosmic', name: 'COSMIC' },
+    ],
+    headingId: 'desktop-menu',
+    buttonId: 'next-desktop',
+    label: 'Desktop',
+    apply: option => {
+      document.documentElement.dataset.desktop = option.id;
+      dispatchEvent(new Event('desktopchange')); // the sizes change, see js/desktop.js
+    },
+  });
   const theme = createSetting({
     key: 'theme',
     options: [
@@ -95,8 +111,10 @@ const desktopSettings = (() => {
       document.documentElement.dataset.theme = option.id;
     },
   });
-  theme.useSaved();
-  addEventListener('DOMContentLoaded', theme.connect);
+  [desktop, theme].forEach(setting => {
+    setting.useSaved();
+    addEventListener('DOMContentLoaded', setting.connect);
+  });
 
   return { createSetting };
 })();

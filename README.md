@@ -8,6 +8,8 @@ Free open source games and software by JP Hakoluoto (Jiidu), a game and software
 
 ![The page as a retro Linux desktop, with a window for each project](docs/screenshot.webp)
 
+The desktop can look like the 90s or like KDE Plasma, GNOME or COSMIC, each with a dark and a light theme. Choose in the start menu.
+
 ## Games
 
 | Game                                                                    | Description                                                                                         | Source                                                                        |
@@ -35,7 +37,7 @@ Free open source games and software by JP Hakoluoto (Jiidu), a game and software
 
 ## About this repository
 
-This repository holds the page that lists the projects. It is a static page with no build step: open `index.html` in a browser to see it. Each project is one window in `index.html`, and `data-folders` tells which folders it is in. It replaces the earlier `jiidu/games` and `jiidu/software`, and has the history of both.
+This repository holds the page that lists the projects. It is a static page with no build step: open `index.html` in a browser to see it. Each project is one window in `index.html`, and `data-folders` tells which folders it is in. The styles of the desktops are in `css/desktops.css`, and the wallpapers are drawn in `js/wallpaper-painter.js`. It replaces the earlier `jiidu/games` and `jiidu/software`, and has the history of both.
 
 ## Contributing
 
