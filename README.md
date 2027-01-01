@@ -6,7 +6,7 @@ Free open source games and software by JP Hakoluoto (Jiidu), a game and software
 
 💾 **[Software](https://jiidu.github.io/workshop/#software)**
 
-![The page as a retro Linux desktop, with a window for each game](docs/screenshot.webp)
+![The page as a retro Linux desktop, with a window for each project](docs/screenshot.webp)
 
 ## Games
 

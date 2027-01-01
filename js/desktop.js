@@ -177,8 +177,8 @@ document.getElementById('count').textContent = `${countIn('games')} games, ${cou
   /* Folders: the address (#games or #software) tells which one is open, so a folder can be linked to and
      the back button works. The first one is the default. */
   const FOLDERS = [
-    { id: 'games', name: 'Games' },
     { id: 'software', name: 'Software' },
+    { id: 'games', name: 'Games' },
   ];
   const folderHeading = document.getElementById('folder-menu');
   function listInMenu(projects) {

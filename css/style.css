@@ -214,6 +214,14 @@ a.icon {
 .win[hidden] {
   display: none;
 }
+/* Only the open folder shows, also before js/desktop.js runs, so the pictures of the other one are not
+   loaded in vain. Without JavaScript the folders do not open, so then every window shows. */
+@media (scripting: enabled) {
+  .wins[data-folder='software'] .win:not([data-folders~='software']),
+  .wins[data-folder='games'] .win:not([data-folders~='games']) {
+    display: none;
+  }
+}
 /* Like on a real desktop, the windows are not in a perfect line. js/desktop.js numbers the windows of the
    open folder with data-place; the README window is the first. */
 @media (min-width: 900px) and (min-height: 681px) {
