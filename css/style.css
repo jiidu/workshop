@@ -1,4 +1,4 @@
-/* A retro Linux desktop: changeable wallpapers and themes, one window per program, a taskbar. */
+/* A retro Linux desktop: changeable wallpapers and themes, one window per project, a taskbar. */
 :root {
   --desk: #ffffff;
   --win: #1c1f26;
@@ -138,9 +138,12 @@ button {
   background: var(--accent-lo);
 }
 
-/* GitHub and the folder are links to other pages; the folder looks like a folder and not like a program */
+/* GitHub and the folders are links; a folder looks like a folder and not like a program */
 a.icon {
   text-decoration: none;
+}
+.icon[aria-current] span:last-child {
+  background: var(--accent-lo);
 }
 /* on the wallpaper, not in a window: light text in both themes, dark on a light wallpaper */
 .icon {
@@ -155,7 +158,8 @@ a.icon {
 .icon:hover span:last-child,
 .icon:focus-visible span:last-child,
 :root[data-wallpaper-tone='light'] .icon:hover span:last-child,
-:root[data-wallpaper-tone='light'] .icon:focus-visible span:last-child {
+:root[data-wallpaper-tone='light'] .icon:focus-visible span:last-child,
+:root[data-wallpaper-tone='light'] .icon[aria-current] span:last-child {
   color: #fff;
   text-shadow: 1px 1px 0 #000;
 }
@@ -193,6 +197,7 @@ a.icon {
   align-content: start;
   align-items: start;
   --u: 16px;
+  --ar: 16 / 9;
 }
 .win {
   position: relative;
@@ -209,26 +214,41 @@ a.icon {
 .win[hidden] {
   display: none;
 }
-/* Like on a real desktop, the windows are not in a perfect line. They only move: the sizes stay the
-   same, nothing is covered, and the README window stays the lowest. */
+/* Like on a real desktop, the windows are not in a perfect line. js/desktop.js numbers the windows of the
+   open folder with data-place; the README window is the first. */
 @media (min-width: 900px) and (min-height: 681px) {
-  .win:nth-child(2) {
+  /* Many windows, two rows: some are wider, sit lower and lie partly on the one to their left. Lower by
+     more than a title bar, so that the buttons of the window below stay in reach. */
+  .wins[data-folder='games']:not(.free) .readme {
+    grid-row: span 2;
+  }
+  .wins[data-folder='games']:not(.free)
+    .win:is([data-place='3'], [data-place='5'], [data-place='9'], [data-place='11']) {
+    margin: 34px 0 0 -28px;
+    z-index: 1;
+  }
+  .wins[data-folder='games']:not(.free) .win:is([data-place='4'], [data-place='8']) {
+    margin-top: 6px;
+  }
+
+  /* Few windows, one row: they only move, and nothing is covered */
+  .wins[data-folder='software']:not(.free) .win[data-place='2'] {
     top: 30px;
     left: 5px;
   }
-  .win:nth-child(3) {
+  .wins[data-folder='software']:not(.free) .win[data-place='3'] {
     top: 84px;
     left: -4px;
   }
-  .win:nth-child(4) {
+  .wins[data-folder='software']:not(.free) .win[data-place='4'] {
     top: 8px;
     left: 4px;
   }
-  .win:nth-child(5) {
+  .wins[data-folder='software']:not(.free) .win[data-place='5'] {
     top: 62px;
     left: -5px;
   }
-  .win:nth-child(6) {
+  .wins[data-folder='software']:not(.free) .win[data-place='6'] {
     top: 22px;
     left: 2px;
   }
@@ -299,7 +319,7 @@ a.icon {
 }
 .shot {
   display: block;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: var(--ar);
   border: 2px solid;
   border-color: var(--win-lo) var(--win-hi) var(--win-hi) var(--win-lo);
   background: #000;
@@ -520,7 +540,7 @@ h2 {
 .tray .v {
   color: var(--mute);
 }
-/* tray icon: where the code lives */
+/* tray icons: what the projects run on */
 .tray .ti {
   display: flex;
   align-items: center;

@@ -1,7 +1,8 @@
 /* What the visitor has chosen for the desktop: remembering it, the lists in the start menu, and the
-   light or dark theme. The games and software pages share this file and the choices.
+   light or dark theme. A choice covers every folder.
    Loaded before the page is drawn, so a light page does not flash dark first. */
 const desktopSettings = (() => {
+  // the name of the earlier games and software pages on this address, so their visitors keep their choices
   const STORAGE_PREFIX = 'jiidusoft-';
 
   /* The browser may block the storage; then a choice lasts until the page is closed */
@@ -74,7 +75,7 @@ const desktopSettings = (() => {
       useSaved();
     }
 
-    // coming back with the browser's back button: the choice may have changed on the other page
+    // coming back with the browser's back button: the choice may have changed in another tab
     addEventListener('pageshow', event => {
       if (event.persisted) useSaved();
     });

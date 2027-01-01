@@ -1,13 +1,14 @@
-/* Number of programs, shown in the README window */
-const programCount = document.querySelectorAll('.win:not(.readme)').length;
-document.getElementById('count').textContent = `${programCount} programs`;
+/* Number of projects in each folder, shown in the README window */
+const countIn = folder => document.querySelectorAll(`.win[data-folders~='${folder}']:not(.readme)`).length;
+document.getElementById('count').textContent = `${countIn('games')} games, ${countIn('software')} programs`;
 
-/* Desktop: windows you can focus, drag, minimise, maximise and close, with a taskbar and a menu */
+/* Desktop: folders of windows you can focus, drag, minimise, maximise and close, with a taskbar and a menu */
 (() => {
   const wins = document.getElementById('wins'),
     tasks = document.getElementById('tasks');
   const all = [...wins.querySelectorAll('.win')];
   const small = matchMedia('(max-width: 899px), (max-height: 680px)');
+  const inOpenFolder = w => w.dataset.folders.split(' ').includes(wins.dataset.folder);
   let z = 10;
   const btn = new Map();
   all.forEach(w => {
@@ -55,7 +56,7 @@ document.getElementById('count').textContent = `${programCount} programs`;
   function free() {
     if (small.matches || wins.classList.contains('free')) return;
     const box = wins.getBoundingClientRect();
-    const at = all.map(w => [w, w.getBoundingClientRect()]);
+    const at = all.filter(inOpenFolder).map(w => [w, w.getBoundingClientRect()]);
     wins.style.height = `${box.height}px`;
     at.forEach(([w, r]) =>
       Object.assign(w.style, {
@@ -66,32 +67,42 @@ document.getElementById('count').textContent = `${programCount} programs`;
     );
     wins.classList.add('free');
   }
+  /* Back to the places of the layout */
+  function unpin() {
+    wins.classList.remove('free');
+    wins.style.height = '';
+    all.forEach(w => Object.assign(w.style, { left: '', top: '', width: '' }));
+  }
   /* Narrow the windows until they all fit on the desktop without scrolling */
   function fit() {
     wins.style.maxWidth = '';
     wins.style.removeProperty('--u');
+    wins.style.removeProperty('--ar');
     if (small.matches || wins.classList.contains('free')) return;
     const desk = wins.parentElement,
       cs = getComputedStyle(desk);
     const room = desk.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 10;
-    for (let i = 0; i <= 10; i++) {
+    // smaller text and flatter pictures first
+    for (let i = 0; i <= 14; i++) {
       wins.style.setProperty('--u', `${16 - 0.4 * i}px`);
+      wins.style.setProperty('--ar', `${16 / 9 + 0.09 * i}`);
       if (wins.offsetHeight <= room) return;
     }
-    let w = wins.offsetWidth;
-    for (let i = 0; i < 30 && wins.offsetHeight > room && w > 760; i++) {
-      w *= 0.96;
+    // then narrower windows, but only while that helps: in a narrow one the text takes more lines
+    let best = wins.offsetHeight;
+    for (let w = wins.offsetWidth * 0.96; best > room && w > 760; w *= 0.96) {
+      const before = wins.style.maxWidth;
       wins.style.maxWidth = `${w}px`;
+      if (wins.offsetHeight >= best) {
+        wins.style.maxWidth = before;
+        return;
+      }
+      best = wins.offsetHeight;
     }
   }
-  fit();
   document.fonts && document.fonts.ready.then(fit);
   addEventListener('resize', () => {
-    if (wins.classList.contains('free')) {
-      wins.classList.remove('free');
-      wins.style.height = '';
-      all.forEach(w => Object.assign(w.style, { left: '', top: '', width: '' }));
-    }
+    unpin();
     fit();
   });
   all.forEach(w => {
@@ -139,9 +150,8 @@ document.getElementById('count').textContent = `${programCount} programs`;
       closeMenu();
     })
   );
-  focus(document.getElementById('w-readme'));
   document.getElementById('reopen').addEventListener('click', () => {
-    all.filter(w => w.hidden).forEach(show);
+    all.filter(w => w.hidden && inOpenFolder(w)).forEach(show);
     closeMenu();
   });
 
@@ -163,6 +173,59 @@ document.getElementById('count').textContent = `${programCount} programs`;
   addEventListener('keydown', e => {
     if (e.key === 'Escape') closeMenu();
   });
+
+  /* Folders: the address (#games or #software) tells which one is open, so a folder can be linked to and
+     the back button works. The first one is the default. */
+  const FOLDERS = [
+    { id: 'games', name: 'Games' },
+    { id: 'software', name: 'Software' },
+  ];
+  const folderHeading = document.getElementById('folder-menu');
+  function listInMenu(projects) {
+    menu.querySelectorAll('.project').forEach(row => row.remove());
+    const rows = projects.map(w => {
+      const row = document.createElement('li');
+      const link = document.createElement('a');
+      row.className = 'project';
+      row.setAttribute('role', 'presentation');
+      link.href = w.querySelector('.btn.play').href;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.setAttribute('role', 'menuitem');
+      link.textContent = w.dataset.title;
+      row.append(link);
+      return row;
+    });
+    folderHeading.after(...rows);
+  }
+  function openFolder(folder) {
+    unpin();
+    wins.dataset.folder = folder.id;
+    all.forEach(w => {
+      w.hidden = !inOpenFolder(w);
+      btn.get(w).hidden = w.hidden;
+      w.classList.remove('max');
+      w.style.zIndex = '';
+    });
+    const open = all.filter(inOpenFolder);
+    open.forEach((w, index) => (w.dataset.place = index + 1));
+    wins.querySelectorAll('.folder-name').forEach(el => (el.textContent = folder.id));
+    document.querySelectorAll('[data-open-folder]').forEach(icon => {
+      if (icon.dataset.openFolder === folder.id) icon.setAttribute('aria-current', 'true');
+      else icon.removeAttribute('aria-current');
+    });
+    folderHeading.textContent = folder.name;
+    listInMenu(open.filter(w => !w.classList.contains('readme')));
+    focus(document.getElementById('w-readme'));
+    fit();
+  }
+  const openFromAddress = () =>
+    openFolder(FOLDERS.find(({ id }) => `#${id}` === location.hash) || FOLDERS[0]);
+  addEventListener('hashchange', () => {
+    openFromAddress();
+    closeMenu();
+  });
+  openFromAddress();
 
   /* Clock */
   const clock = document.getElementById('clock');

@@ -1,6 +1,5 @@
 /* Wallpapers in the spirit of the Linux desktops of around 2008. All of them are drawn here,
-   move very slowly, and can be changed from the start menu or the tray.
-   The games and software pages share this file. */
+   move very slowly, and can be changed from the start menu or the tray. */
 (() => {
   const FRAME_MS = 66; // about 15 frames a second is enough for such slow movement
   const RESIZE_DELAY_MS = 150;

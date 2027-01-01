@@ -10,11 +10,9 @@ Small contributions matter too, and you don't need to be an expert. If you're un
 
 ## Getting started
 
-The page has no build step: open `index.html` in a browser. The code is formatted with Prettier (`npx prettier --write js css`).
+The page has no build step: open `index.html` in a browser. The code is formatted with Prettier (`npx prettier --write index.html js css`).
 
-`js/settings.js` and `js/wallpaper.js` are the same files in [jiidu/games](https://github.com/jiidu/games), so a change to them belongs in both repos.
-
-Ideas and code for a listed program belong in that program's own repo.
+Ideas and code for a listed project belong in that project's own repo.
 
 Fork the repo, make your change in a branch created from `dev`, and open a pull request to `dev`. Describe what you changed and how you tested it.
 
