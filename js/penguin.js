@@ -1,4 +1,4 @@
-/* Logo: a penguin sitting on the README window. It blinks and waves now and then,
+/* Mascot: a penguin with round golden glasses, sitting on the README window. It blinks and waves now and then,
    sways when its window is dragged (shake hard and it falls off), and every so often
    waddles off along the window tops, hopping between them where there is a sensible route,
    and comes home again. On arrival it waves hello and sets off right away;
@@ -27,6 +27,10 @@
     '..ooowwwwwwooo..',
     '.ooooo.kk.ooooo.',
   ];
+  const PIXEL = 3; // the canvas has 3 x 3 dots for each pixel of the body, so the glasses can be thin and round
+  const HEAD_TOP = 3; // rows above the head, for the raised flippers
+  const GLASSES = { rim: '#e8b923', shine: '#fff3a8', y: 21, lenses: [18, 30], radius: 5.2, thickness: 1.25 };
+  const BRIDGE_AND_ARMS = [10, 11, 12, 23, 24, 35, 36, 37]; // dots from left to right
   const set = (rows, X, y, c) => {
     rows[y] = rows[y].slice(0, X) + c + rows[y].slice(X + 1);
   };
@@ -35,7 +39,7 @@
       [...row].forEach((c, X) => {
         if (c !== '.') {
           x.fillStyle = COLORS[c];
-          x.fillRect(ox + X, oy + y, 1, 1);
+          x.fillRect((ox + X) * PIXEL, (oy + y) * PIXEL, PIXEL, PIXEL);
         }
       })
     );
@@ -49,6 +53,23 @@
     set(body, m(2), 13, 'k');
     return m;
   };
+  function drawLens(middle) {
+    const reach = Math.ceil(GLASSES.radius);
+    for (let dy = -reach; dy < reach; dy++) {
+      for (let dx = -reach; dx < reach; dx++) {
+        const distance = Math.hypot(dx + 0.5, dy + 0.5);
+        if (distance > GLASSES.radius || distance <= GLASSES.radius - GLASSES.thickness) continue;
+        // the light comes from the top left
+        x.fillStyle = dx + dy < -reach + 1 ? GLASSES.shine : GLASSES.rim;
+        x.fillRect(middle + dx, GLASSES.y + dy, 1, 1);
+      }
+    }
+  }
+  function drawGlasses() {
+    GLASSES.lenses.forEach(drawLens);
+    x.fillStyle = GLASSES.rim;
+    BRIDGE_AND_ARMS.forEach(dot => x.fillRect(dot, GLASSES.y - 1, 1, 1));
+  }
   let blink = false,
     wave = 0,
     step = 0,
@@ -92,7 +113,8 @@
     if (!air && step === 1) body[16] = '.ooooo.kk.......';
     if (!air && step === 2) body[16] = '.......kk.ooooo.';
     x.clearRect(0, 0, cv.width, cv.height);
-    put(body, 0, 3);
+    put(body, 0, HEAD_TOP);
+    drawGlasses();
   }
   draw();
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;

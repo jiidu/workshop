@@ -10,7 +10,6 @@
   --mute: #8b958e;
   --accent: #6fb4f7;
   --accent-lo: #1d4f8a;
-  --gold: #d9c25a;
   --title: #a5cdf2;
   --screen: #0b0c0f;
   --pressed: #14171d;
@@ -18,7 +17,6 @@
   --bar-from: #2a2e38;
   --bar-to: #3a3f4c;
   --bar-active: #3579bd;
-  --badge-line: #8a7a34;
   --heading-shadow: #0e2f55;
   --outline: #000;
   --pixel-adjust: none;
@@ -44,7 +42,6 @@
   --mute: #5a5f55;
   --accent: #1c5a9e;
   --accent-lo: #2a62a3;
-  --gold: #6f5600;
   --title: #1f558f;
   --screen: #fbfaf5;
   --pressed: #cbc6b8;
@@ -52,7 +49,6 @@
   --bar-from: #cdc8bb;
   --bar-to: #dcd7cb;
   --bar-active: #3f7cbb;
-  --badge-line: #a08b3c;
   --heading-shadow: #c3d4e6;
   --outline: #6d6859;
   color-scheme: light;
@@ -351,12 +347,6 @@ a.icon {
 .shot:hover img {
   filter: brightness(1.12);
 }
-.title-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.3rem 0.6rem;
-}
 h2 {
   font-family: var(--font-pixel);
   font-size-adjust: var(--pixel-adjust);
@@ -365,15 +355,6 @@ h2 {
   line-height: 1.3;
   margin: 2px 0 0;
   color: var(--title);
-}
-.badge {
-  font-family: var(--font-pixel);
-  font-size-adjust: var(--pixel-adjust);
-  font-size: calc(0.5 * var(--u));
-  line-height: 1;
-  color: var(--gold);
-  border: 1px solid var(--badge-line);
-  padding: 0.22rem 0.3rem;
 }
 .body p {
   margin: 0;

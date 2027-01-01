@@ -1,6 +1,6 @@
 # Jiidu's Workshop
 
-Free open source games and software by JP Hakoluoto (Jiidu), a game and software developer who values Linux, the open source world and the games of the 90s. Like freeware, but with the source code.
+Free open source games and software for the browser, from a developer who values Linux, the open source world and the games of the 90s. Like freeware, but with the source code.
 
 🎮 **[Games](https://jiidu.github.io/workshop/#games)**
 
@@ -45,6 +45,6 @@ Ideas, code and media are all welcome! I make my projects in the hope that other
 
 ## License
 
-Copyright (C) 2026 JP Hakoluoto. The code of this page is free software, released under the [GNU General Public License version 3](LICENSE) or any later version.
+Copyright (C) 2026 [JP Hakoluoto](https://github.com/jiidu). The code of this page is free software, released under the [GNU General Public License version 3](LICENSE) or any later version.
 
 The screenshots in `img/` show the listed projects and follow the licenses of those projects.
