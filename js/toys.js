@@ -28,7 +28,7 @@ const randomBetween = (a, b) => a + Math.random() * (b - a);
 const randomOf = list => list[Math.floor(Math.random() * list.length)];
 const clampTo = (value, low, high) => Math.max(low, Math.min(high, value));
 
-function createToy(surfaces, { name, sprite, colors, startsAt, bounce = 0, friction = 0.2, rolls = false }) {
+function createToy(surfaces, { name, sprite, colors, bounce = 0, friction = 0.2, rolls = false }) {
   const SLOWEST_BOUNCE = 1.5;
   const CLICK_DISTANCE = 5;
   const HELD_STILL = 80; // milliseconds without a move before the release, so it is a drop and not a throw
@@ -46,7 +46,7 @@ function createToy(surfaces, { name, sprite, colors, startsAt, bounce = 0, frict
     height,
     state: 'rest',
     surface: 'floor',
-    lx: startsAt, // from the left edge of the surface; on the left there are no buttons to cover
+    lx: 0, // from the left edge of the surface
     x: 0, // the middle of the bottom edge on the screen
     y: 0,
     vx: 0,
@@ -175,4 +175,39 @@ function createToy(surfaces, { name, sprite, colors, startsAt, bounce = 0, frict
 
   document.body.append(canvas);
   return toy;
+}
+
+/* Puts the toys in random places, apart from each other and not in front of a button or a link */
+function scatterToys(toys, surfaces) {
+  const APART = 170;
+  const ON_FLOOR = 0.6; // the share of toys on the floor; the others are on the windows
+  const TRIES = 60;
+  const MARGIN = 50; // the windows may still grow a little when the fonts arrive
+  const buttons = [...document.querySelectorAll('#wins a, #wins button')]
+    .filter(el => el.getClientRects().length)
+    .map(el => el.getBoundingClientRect());
+  const taken = [];
+  toys.forEach(toy => {
+    for (let i = 0; i < TRIES; i++) {
+      const windows = surfaces.windows();
+      const surface = windows.length && Math.random() > ON_FLOOR ? randomOf(windows) : 'floor';
+      const r = surfaces.rectOf(surface);
+      const lx = randomBetween(toy.width / 2 + 8, r.width - toy.width / 2 - 8);
+      const x = r.left + lx;
+      const free = taken.every(other => Math.hypot(other.x - x, other.y - r.top) > APART);
+      const covers = buttons.some(
+        b =>
+          x + toy.width / 2 > b.left &&
+          x - toy.width / 2 < b.right &&
+          r.top > b.top &&
+          r.top - toy.height < b.bottom + MARGIN
+      );
+      // the last try is used in any case, on a screen with very little room
+      if ((free && !covers) || i === TRIES - 1) {
+        taken.push({ x, y: r.top });
+        toy.rest(surface, lx);
+        break;
+      }
+    }
+  });
 }

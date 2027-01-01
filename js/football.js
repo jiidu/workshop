@@ -8,7 +8,6 @@ function createFootball(surfaces) {
 
   const toy = createToy(surfaces, {
     name: 'Football',
-    startsAt: 94,
     bounce: 0.62,
     friction: 0.03,
     rolls: true,

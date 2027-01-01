@@ -1,4 +1,4 @@
-/* The fishing rod: the penguin makes a hole in the ice and catches fish, and sometimes something else */
+/* The fishing rod: the penguin makes a hole in the ice and catches fish, and sometimes a boot */
 function createFishingRod(surfaces) {
   const COLORS = {
     b: '#8a5a2b', // rod
@@ -9,24 +9,68 @@ function createFishingRod(surfaces) {
     a: '#2b6ca3', // water
     r: '#d9402e',
     w: '#ffffff',
-    o: '#f08a24',
-    c: '#4fa3d9',
-    y: '#f3c52f',
-    k: '#23232e',
-    s: '#6b4a2f',
+    // the fish: back, side, belly and fins
+    t: '#5f7f96',
+    v: '#dbe4ea',
+    p: '#f0a08c',
+    j: '#3c5a2c',
+    n: '#93ad45',
+    y: '#e9dc9a',
+    q: '#5d7a3a',
+    e: '#14161a',
+    s: '#9a6236', // boot
+    h: '#54331b',
   };
-  const fish = (body, fin) => [
-    `...${fin}....`,
-    `${body}.${body.repeat(4)}..`,
-    `${body.repeat(6)}k${body}`,
-    `${body}.${body.repeat(4)}..`,
-  ];
+  /* Fish of Finnish waters, looking to the right, from the smallest to the largest */
   const CATCHES = [
-    { sprite: fish('o', 'r'), eaten: true, weight: 4 },
-    { sprite: fish('c', 'a'), eaten: true, weight: 4 },
-    { sprite: fish('y', 'o'), eaten: true, weight: 1 },
-    { sprite: ['.sss..', '.sss..', '.ssss.', '.ssssss', 'kkkkkkk'], eaten: false, weight: 2 }, // a boot
-    { sprite: ['kwwwwk', 'kwwwwk', 'kkkkkk', 'kkggkk', 'kkggkk'], eaten: false, weight: 1 }, // a floppy disk
+    // vendace
+    { sprite: ['t.tttt.', 'ttvvvev', 't.vvvv.'], weight: 3 },
+    // roach, with red fins
+    { sprite: ['....r....', 'r.ttttt..', 'rrvvvvvev', 'rrvvvvvvv', 'r.vvvvv..', '...r.r...'], weight: 3 },
+    // perch, with stripes
+    {
+      sprite: [
+        '....jjjj....',
+        '...jjjjjj...',
+        'r.njnjnjnn..',
+        'rrnjnjnjnnen',
+        'rrnjnjnjnnnn',
+        'r.yyyyyyyy..',
+        '...r..rr....',
+      ],
+      weight: 3,
+    },
+    // salmon
+    {
+      sprite: [
+        '......tt........',
+        't...ttttttttt...',
+        'tttttjtttjttttt.',
+        'ttvvvvvvvvvvvvev',
+        'ttppppppppppppvv',
+        't...vvvvvvvvv...',
+        '.....t....t.....',
+      ],
+      weight: 2,
+    },
+    // pike, with the fin near the tail
+    {
+      sprite: [
+        '....qq..............',
+        'q..qqqqqqqqqqq......',
+        'qqqqnqqnqqnqqqqqqq..',
+        'qqqnqqnqqnqqnqqqeqqq',
+        'qqyyyyyyyyyyyyyyyyyy',
+        'q...qq......qq......',
+      ],
+      weight: 1,
+    },
+    // the legendary boot, which is thrown back
+    {
+      sprite: ['.hhhhh...', '.sssss...', '.sssss...', '.ssssss..', '.ssssssss', '.ssssssss', 'hhhhhhhhh'],
+      weight: 1,
+      thrownBack: true,
+    },
   ];
   /* The scene, in its own pixels: the penguin stands at FEET, and the hole is in front of it */
   const COLUMNS = 34;
@@ -41,7 +85,6 @@ function createFishingRod(surfaces) {
 
   const toy = createToy(surfaces, {
     name: 'Fishing rod',
-    startsAt: 155,
     colors: COLORS,
     sprite: ['....................r.', '.bb.gg................', 'bbbbbbbbbbbbbbllllllll'],
   });
@@ -93,7 +136,9 @@ function createFishingRod(surfaces) {
   });
   function drawCatch(at) {
     const { sprite } = trip.caught;
-    drawSprite(pen, sprite, COLORS, at.x - sprite[0].length / 2, at.y - sprite.length / 2);
+    // the largest fish stay inside the scene
+    const left = clampTo(at.x - sprite[0].length / 2, 0, COLUMNS - sprite[0].length);
+    drawSprite(pen, sprite, COLORS, left, at.y - sprite.length / 2);
   }
   function draw() {
     const { phase, time, length } = trip;
@@ -112,7 +157,7 @@ function createFishingRod(surfaces) {
       drawSprite(pen, ['r', 'w'], COLORS, float.x, float.y - 1);
     } else if (phase === 'pull') drawCatch(along(HOLE, OVERHEAD, part, 6));
     else if (phase === 'show') drawCatch(OVERHEAD);
-    else if (trip.caught.eaten) {
+    else if (!trip.caught.thrownBack) {
       if (part < 0.8) drawCatch(along(OVERHEAD, MOUTH, part, 0));
     } else drawCatch(along(OVERHEAD, HOLE, part, 6));
   }
@@ -155,7 +200,7 @@ function createFishingRod(surfaces) {
       const { phase, time } = trip;
       return {
         x,
-        y: r.top - (phase === 'show' && trip.caught.eaten ? Math.abs(Math.sin(time / 8)) * 5 : 0),
+        y: r.top - (phase === 'show' && !trip.caught.thrownBack ? Math.abs(Math.sin(time / 8)) * 5 : 0),
         dir,
         angle: phase === 'bite' ? -dir * 0.12 : phase === 'cast' ? dir * 0.08 : 0,
         arms: phase === 'show',
