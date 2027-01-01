@@ -1,4 +1,4 @@
-# Workshop
+# Jiidu's Workshop
 
 Free open source games and software by JP Hakoluoto (Jiidu), a game and software developer who values Linux, the open source world and the games of the 90s. Like freeware, but with the source code.
 
@@ -6,7 +6,9 @@ Free open source games and software by JP Hakoluoto (Jiidu), a game and software
 
 💾 **[Software](https://jiidu.github.io/workshop/#software)**
 
-![The page as a retro Linux desktop, with a window for each game](docs/screenshot.webp)
+![The page as a Linux desktop, with a window for each project](docs/screenshot.webp)
+
+The desktop looks like COSMIC, and can also look like GNOME, KDE Plasma or the 90s, each with a dark and a light theme. Choose in the start menu.
 
 ## Games
 
@@ -35,7 +37,7 @@ Free open source games and software by JP Hakoluoto (Jiidu), a game and software
 
 ## About this repository
 
-This repository holds the page that lists the projects. It is a static page with no build step: open `index.html` in a browser to see it. Each project is one window in `index.html`, and `data-folders` tells which folders it is in. It replaces the earlier `jiidu/games` and `jiidu/software`, and has the history of both.
+This repository holds the page that lists the projects. It is a static page with no build step: open `index.html` in a browser to see it. Each project is one window in `index.html`, and `data-folders` tells which folders it is in. The styles of the desktops are in `css/desktops.css`, and the wallpapers are drawn in `js/wallpaper-painter.js`. It replaces the earlier `jiidu/games` and `jiidu/software`, and has the history of both.
 
 ## Contributing
 

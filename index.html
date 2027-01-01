@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Workshop – Free Open Source Games and Software by JP Hakoluoto</title>
+    <title>Jiidu's Workshop – Free Open Source Games and Software by JP Hakoluoto</title>
     <meta
       name="description"
       content="Free open source games and software by JP Hakoluoto, all in the browser: rally, skateboarding, hockey, chess, a nature quiz, a music generator, git history as a tree, a darts scoreboard and more."
@@ -15,8 +15,11 @@
     <link rel="sitemap" type="application/xml" href="sitemap.xml" />
     <meta name="theme-color" content="#ffffff" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Workshop" />
-    <meta property="og:title" content="Workshop – Free Open Source Games and Software by JP Hakoluoto" />
+    <meta property="og:site_name" content="Jiidu's Workshop" />
+    <meta
+      property="og:title"
+      content="Jiidu's Workshop – Free Open Source Games and Software by JP Hakoluoto"
+    />
     <meta
       property="og:description"
       content="Free open source games and software by JP Hakoluoto, all in the browser: rally, skateboarding, hockey, chess, a nature quiz, a music generator, git history as a tree, a darts scoreboard and more."
@@ -28,7 +31,7 @@
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Workshop by JP Hakoluoto: a retro Linux desktop with folders for games and software and a window for each game"
+      content="Jiidu's Workshop by JP Hakoluoto: a Linux desktop with folders for games and software and a window for each project"
     />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json">
@@ -38,7 +41,7 @@
           {
             "@type": "WebSite",
             "@id": "https://jiidu.github.io/workshop/#website",
-            "name": "Workshop",
+            "name": "Jiidu's Workshop",
             "alternateName": "jiidusoft",
             "url": "https://jiidu.github.io/workshop/",
             "description": "Free open source games and software by JP Hakoluoto, all in the browser: rally, skateboarding, hockey, chess, a nature quiz, a music generator, git history as a tree, a darts scoreboard and more.",
@@ -71,7 +74,7 @@
             "@type": "CollectionPage",
             "@id": "https://jiidu.github.io/workshop/#page",
             "url": "https://jiidu.github.io/workshop/",
-            "name": "Workshop – Free Open Source Games and Software by JP Hakoluoto",
+            "name": "Jiidu's Workshop – Free Open Source Games and Software by JP Hakoluoto",
             "description": "Free open source games and software by JP Hakoluoto, all in the browser: rally, skateboarding, hockey, chess, a nature quiz, a music generator, git history as a tree, a darts scoreboard and more.",
             "inLanguage": "en",
             "isPartOf": {
@@ -454,10 +457,12 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;family=VT323&amp;display=swap"
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;family=Open+Sans:wght@400;700&amp;display=swap"
     />
     <script src="js/settings.js"></script>
     <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/desktops.css" />
+    <script src="js/wallpaper-painter.js" defer></script>
     <script src="js/wallpaper.js" defer></script>
     <script src="js/desktop.js" defer></script>
     <script src="js/penguin.js" defer></script>
@@ -482,8 +487,9 @@
       </nav>
       <!-- Add a project: copy one window <article>. data-folders names the folders it is in: games, software or
      both. The start menu and the taskbar are made from the windows. Screenshots live in img/, 16:10.
+     The pictures of windows that are not in the default folder have loading="lazy".
      Add it to the structured data in <head> and to README.md too. -->
-      <main class="wins" id="wins">
+      <main class="wins" id="wins" data-folder="software">
         <article
           class="win readme"
           data-folders="games software"
@@ -501,7 +507,7 @@
             >
           </div>
           <div class="body">
-            <h1>Workshop</h1>
+            <h1>Jiidu's Workshop</h1>
             <p class="sub">Free games &amp; software by JP Hakoluoto</p>
             <pre><b>$ cat README.txt</b>
 Jiidu is a game and software developer who values Linux, the open source world and the games of the 90s.
@@ -539,6 +545,7 @@ Powered by GitHub and Cloudflare.
               aria-label="Play Sisu Rally"
             >
               <img
+                loading="lazy"
                 src="img/sisurally.webp"
                 alt="Rally car on a snowy forest stage in Sisu Rally"
                 width="960"
@@ -655,6 +662,7 @@ Powered by GitHub and Cloudflare.
               aria-label="Play Arkeol"
             >
               <img
+                loading="lazy"
                 src="img/arkeol.webp"
                 alt="Archaeologist deep in a dark cave with a treasure chest and glowing mushrooms in Arkeol"
                 width="640"
@@ -709,6 +717,7 @@ Powered by GitHub and Cloudflare.
               aria-label="Play LokiChess"
             >
               <img
+                loading="lazy"
                 src="img/lokichess.webp"
                 alt="A game of chess in the middlegame in LokiChess, with the game buttons beside the board"
                 width="1000"
@@ -764,6 +773,7 @@ Powered by GitHub and Cloudflare.
               aria-label="Play NetHack 4D"
             >
               <img
+                loading="lazy"
                 src="img/nethack4d.webp"
                 alt="First-person view of a mossy stone corridor in NetHack 4D, with an axe-wielding monster and a treasure chest ahead and a sword in hand"
                 width="960"
@@ -816,6 +826,7 @@ Powered by GitHub and Cloudflare.
               aria-label="Play GnuHL"
             >
               <img
+                loading="lazy"
                 src="img/gnuhl.webp"
                 alt="Pixel-art hockey in GnuHL: a face-off in front of the net between bulls in red and white jerseys, with the crowd in the stands and the score at 0–0"
                 width="960"
@@ -874,6 +885,7 @@ Powered by GitHub and Cloudflare.
               aria-label="Play Spotti"
             >
               <img
+                loading="lazy"
                 src="img/spotti.webp"
                 alt="Skater in a green hoodie and a red beanie doing a kickflip over concrete stairs with an orange handrail in Spotti"
                 width="960"
@@ -932,6 +944,7 @@ Powered by GitHub and Cloudflare.
               aria-label="Play ReTux-web"
             >
               <img
+                loading="lazy"
                 src="img/retux.webp"
                 alt="Tux the penguin jumping over blocks and a snowball enemy in a snowy level of ReTux"
                 width="960"
@@ -990,6 +1003,7 @@ Powered by GitHub and Cloudflare.
               aria-label="Play Jump n Bump Adventure"
             >
               <img
+                loading="lazy"
                 src="img/jumpnbump.webp"
                 alt="A white bunny on a grassy ledge under a floating island with carrots in Jump n Bump Adventure"
                 width="800"
@@ -1048,6 +1062,7 @@ Powered by GitHub and Cloudflare.
               aria-label="Play TuxMart"
             >
               <img
+                loading="lazy"
                 src="img/tuxmart.webp"
                 alt="Tux and three rivals pushing shopping carts past a fountain between a jungle and a Paris themed bakery in TuxMart"
                 width="960"
@@ -1105,7 +1120,6 @@ Powered by GitHub and Cloudflare.
               rel="noopener"
               aria-label="Open gitree"
               ><img
-                loading="lazy"
                 src="img/gitree.webp"
                 alt="The history of a git repository drawn as a tree in gitree, with branches as limbs, commits as leaves and authors as birds"
                 width="960"
@@ -1162,7 +1176,6 @@ Powered by GitHub and Cloudflare.
               rel="noopener"
               aria-label="Open Lyrebird"
               ><img
-                loading="lazy"
                 src="img/lyrebird.webp"
                 alt="The Lyrebird demo page with a live spectrum, the notes and every track of a song with its effects"
                 width="960"
@@ -1216,7 +1229,6 @@ Powered by GitHub and Cloudflare.
               rel="noopener"
               aria-label="Open Teksti-TV"
               ><img
-                loading="lazy"
                 src="img/tekstitv.webp"
                 alt="The front page of Teksti-TV with coloured links to news, sports and weather on a black background"
                 width="960"
@@ -1273,7 +1285,6 @@ Powered by GitHub and Cloudflare.
               rel="noopener"
               aria-label="Open DartDog"
               ><img
-                loading="lazy"
                 src="img/dartdog.webp"
                 alt="A game of 501 in DartDog: two large scores on the left and green buttons for trebles on the right"
                 width="960"
@@ -1315,7 +1326,7 @@ Powered by GitHub and Cloudflare.
       </button>
       <ul class="menu" id="menu" role="menu" hidden>
         <!-- js/desktop.js adds the projects of the open folder after this heading -->
-        <li class="head" id="folder-menu" role="presentation">Games</li>
+        <li class="head" id="folder-menu" role="presentation">Software</li>
         <li role="presentation"><hr /></li>
         <li><a href="#games" role="menuitem">games/</a></li>
         <li><a href="#software" role="menuitem">software/</a></li>
@@ -1326,14 +1337,23 @@ Powered by GitHub and Cloudflare.
             >Source on GitHub</a
           >
         </li>
-        <li role="presentation"><hr /></li>
         <!-- js/settings.js and js/wallpaper.js add the choices after these headings -->
+        <li class="head" id="desktop-menu" role="presentation">Desktop</li>
         <li class="head" id="theme-menu" role="presentation">Theme</li>
         <li class="head" id="wallpaper-menu" role="presentation">Wallpaper</li>
       </ul>
       <div class="tasks" id="tasks"></div>
       <div class="tray">
-        <button type="button" class="ti" id="next-theme" aria-label="Switch between the dark and light theme">
+        <button type="button" class="ti" id="next-desktop" aria-label="Next desktop style">
+          <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
+            <path fill-rule="evenodd" d="M1 2h14v12H1zM2 5v8h12V5zM11 3v1h1V3zM13 3v1h1V3z" />
+          </svg></button
+        ><button
+          type="button"
+          class="ti"
+          id="next-theme"
+          aria-label="Switch between the dark and light theme"
+        >
           <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
             <path
               fill-rule="evenodd"
@@ -1376,7 +1396,7 @@ Powered by GitHub and Cloudflare.
             <rect x="2" y="7" width="13" height="3" />
             <rect x="3" y="10" width="11" height="1" />
             <rect x="10" y="8" width="4" height="2" fill="#faae40" /></svg></a
-        ><span class="v">v1.0.0</span><time id="clock"></time>
+        ><span class="v">v1.2.1</span><time id="clock"></time>
       </div>
     </div>
   </body>
