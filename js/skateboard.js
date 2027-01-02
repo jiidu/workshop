@@ -1,5 +1,5 @@
 /* The skateboard: the penguin pushes along the floor, jumps onto the windows with a trick
-   and grinds or slides along their top edges */
+   and grinds along their top edges */
 function createSkateboard(surfaces) {
   const DECK = 15; // height of the deck from the ground
   const BODY_MIDDLE = 30; // height of the middle of the penguin from its feet
@@ -23,12 +23,11 @@ function createSkateboard(surfaces) {
   };
   const SMALL_TRICKS = ['ollie', 'kickflip', 'kickflip', 'heelflip', 'shoveIt', 'treFlip'];
   const BIG_TRICKS = ['treFlip', 'doubleKickflip', 'backflip', 'backflip', 'frontflip'];
-  /* pitch lifts the nose, and across is how much the board has turned across the edge */
+  /* how much each grind lifts the nose */
   const GRINDS = {
-    fiftyFifty: { pitch: 0, across: 0 },
-    fiveO: { pitch: -0.3, across: 0 },
-    noseGrind: { pitch: 0.3, across: 0 },
-    boardSlide: { pitch: 0, across: 0.2 },
+    fiftyFifty: { pitch: 0 },
+    fiveO: { pitch: -0.3 },
+    noseGrind: { pitch: 0.3 },
   };
 
   const toy = createToy(surfaces, {
@@ -216,7 +215,7 @@ function createSkateboard(surfaces) {
 
   /* The pose of the penguin and the board at this moment */
   function pose() {
-    const look = { angle: 0, arms: false, step: 0, gap: 0, pitch: 0, flip: 0, spin: 0, across: 0 };
+    const look = { angle: 0, arms: false, step: 0, gap: 0, pitch: 0, flip: 0, spin: 0 };
     const { air, grind, dir } = ride;
     if (air) {
       const part = air.time === Infinity ? 0 : clampTo(air.n / air.time, 0, 1);
@@ -232,7 +231,6 @@ function createSkateboard(surfaces) {
     } else if (grind) {
       look.arms = true;
       look.pitch = dir * grind.pitch;
-      look.across = grind.across;
       look.angle = Math.sin(ride.time / 6) * 0.06 - dir * 0.05;
     } else {
       look.angle = dir * 0.05;
@@ -243,7 +241,7 @@ function createSkateboard(surfaces) {
   function renderBoard(look) {
     // a board seen from its end or from above its edge is never thinner than this
     const thin = value => (Math.abs(value) < 0.12 ? 0.12 : value);
-    const length = look.across || thin(Math.cos(look.spin));
+    const length = thin(Math.cos(look.spin));
     const middle = BODY_MIDDLE + look.gap + DECK / 2;
     const somersault = ride.air && ride.air.trick.somersault ? look.angle : 0;
     toy.render(
